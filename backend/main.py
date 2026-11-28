@@ -11,5 +11,7 @@ shadatas={}
 for filename in files:
     shadatas[filename]={"path":os.path.relpath(filename),"sha":calculate_hash(filename)}
 
-with (open("shadata.json","w")) as file:
+with (open("shadatanew.json","w")) as file:
     json.dump(shadatas,file,indent=4)
+
+jsontodict()

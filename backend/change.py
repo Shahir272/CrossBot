@@ -4,5 +4,9 @@ def jsontodict():
     global d
     with open("shadata.json","r") as file:
         d=json.load(file)
-    print(d)
+    changedetect()
+
+def changedetect():
+    change={"new":[],"modiefied":[],"delete":[]}
+    
   
