@@ -1,5 +1,6 @@
 from hasher import calculate_hash
 from scanner import scan_files
+from change import jsontodict
 import json
 import os
 
