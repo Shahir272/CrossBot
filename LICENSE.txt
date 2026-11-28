@@ -1,0 +1,23 @@
+# Proprietary License – All Rights Reserved
+
+Copyright (c) 2026 Shahir N
+
+All rights reserved.
+
+This software, including its source code, documentation, design, and associated files, is proprietary and confidential.
+
+Permission is NOT granted to any person or organization to:
+
+1. Copy, reproduce, or redistribute this software or any portion of it.
+2. Modify, adapt, or create derivative works based on this software.
+3. Use this software for personal, commercial, or organizational purposes.
+4. Distribute, publish, sublicense, or sell this software or any part of it.
+5. Claim ownership or authorship of this software.
+
+Any use, reproduction, modification, or distribution of this software requires prior written permission from the copyright holder.
+
+Unauthorized use, copying, modification, or distribution of this software is strictly prohibited.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT.
+
+**For licensing inquiries or permission requests, contact the copyright holder.**
