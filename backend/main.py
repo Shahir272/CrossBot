@@ -14,4 +14,4 @@ for filename in files:
 with (open("shadatanew.json","w")) as file:
     json.dump(shadatas,file,indent=4)
 
-jsontodict()
+print(jsontodict())
