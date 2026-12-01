@@ -44,7 +44,7 @@ def synchronize():
         print("\nDEBUG:")
         print("Relative path:", repr(relative_path))
         print("Shared directory:", shared_dir)
-        print("Destination:", destination)
+        print("Destination:", Destination)
         print("Common path:", os.path.commonpath([shared_dir, destination]))
 
         if os.path.commonpath([shared_dir, destination]) != shared_dir:
