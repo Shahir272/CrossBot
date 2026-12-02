@@ -6,6 +6,8 @@ def jsontodict():
         d=json.load(file)
     changedetect()
 
+    
+
 def changedetect():
 
     with open("shadata.json", "r") as f:
