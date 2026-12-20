@@ -1,3 +1,5 @@
 node_modules/
 backend/__pycache__/
 .env
+backend/shadata.json
+backend/shadatanew.json

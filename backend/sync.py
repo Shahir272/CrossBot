@@ -3,33 +3,7 @@ import os
 import json
 import shutil
 
-def synchronize():
-
-    with open("shadata.json", "r") as file:
-        old_data = json.load(file)
-
-    with open("shadatanew.json", "r") as file:
-        new_data = json.load(file)
-
-    changes = {
-        "new": [],
-        "modified": [],
-        "deleted": []
-    }
-
-    # Detect changes
-    for path in new_data:
-
-        if path not in old_data:
-            changes["new"].append(path)
-
-        elif new_data[path]["sha"] != old_data[path]["sha"]:
-            changes["modified"].append(path)
-
-    for path in old_data:
-
-        if path not in new_data:
-            changes["deleted"].append(path)
+def synchronize(change):
 
     shared_dir = os.path.realpath("/mnt/Os")
 
@@ -44,7 +18,7 @@ def synchronize():
         print("\nDEBUG:")
         print("Relative path:", repr(relative_path))
         print("Shared directory:", shared_dir)
-        print("Destination:", Destination)
+        print("Destination:", destination)
         print("Common path:", os.path.commonpath([shared_dir, destination]))
 
         if os.path.commonpath([shared_dir, destination]) != shared_dir:

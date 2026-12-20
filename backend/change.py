@@ -4,7 +4,7 @@ def jsontodict():
     global d
     with open("shadata.json","r") as file:
         d=json.load(file)
-    changedetect()
+    return changedetect()
 
     
 
