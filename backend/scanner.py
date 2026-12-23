@@ -1,11 +1,9 @@
 
 import os
 
-def scan_files():
+def scan_files(source_dir):
 
     files = []
-
-    source_dir = "/home/shahir/mnt"
 
     for root, directories, filenames in os.walk(source_dir):
 
@@ -13,7 +11,9 @@ def scan_files():
 
             file_path = os.path.join(root, filename)
 
-            relative_path = os.path.relpath(file_path, source_dir)
+            relative_path = os.path.relpath(
+                file_path, source_dir
+            )
 
             files.append({
                 "full_path": file_path,

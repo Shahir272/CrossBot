@@ -1,12 +1,12 @@
 
 from hasher import calculate_hash
+from hasher import calculate_hash
 from scanner import scan_files
 from change import jsontodict
 from sync import synchronize
 import json
 
 files = scan_files()
-print(files)
 
 shadatas = {}
 
@@ -22,6 +22,8 @@ for file in files:
 with open("shadatanew.json", "w") as file:
     json.dump(shadatas, file, indent=4)
 
-print(jsontodict())
+change = jsontodict()
 
-synchronize()
+print(change)
+
+synchronize(change)
