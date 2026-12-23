@@ -1,20 +1,12 @@
 import json
-d={}
+
 def jsontodict():
-    global d
-    with open("shadata.json","r") as file:
-        d=json.load(file)
-    return changedetect()
 
-    
+    with open("shadata.json", "r") as file:
+        dold = json.load(file)
 
-def changedetect():
-
-    with open("shadata.json", "r") as f:
-        dold = json.load(f)
-
-    with open("shadatanew.json", "r") as fnew:
-        dnew = json.load(fnew)
+    with open("shadatanew.json", "r") as file:
+        dnew = json.load(file)
 
     change = {
         "new": [],
@@ -36,5 +28,3 @@ def changedetect():
             change["deleted"].append(path)
 
     return change
-            
-  
