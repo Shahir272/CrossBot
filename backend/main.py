@@ -1,12 +1,14 @@
 
 from hasher import calculate_hash
-from hasher import calculate_hash
 from scanner import scan_files
 from change import jsontodict
 from sync import synchronize
 import json
+import os
 
-files = scan_files()
+source_dir = "/home/shahir/mnt"
+
+files = scan_files(source_dir)
 
 shadatas = {}
 
@@ -27,3 +29,4 @@ change = jsontodict()
 print(change)
 
 synchronize(change)
+
