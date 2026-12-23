@@ -3,11 +3,16 @@ import os
 import json
 import shutil
 
+
 def synchronize(change):
 
     shared_dir = os.path.realpath("/mnt/Os")
 
-    shared_dir = os.path.realpath("/mnt/Os")
+    with open("shadatanew.json", "r") as file:
+        new_data = json.load(file)
+
+    with open("shadata.json", "r") as file:
+        old_data = json.load(file)
 
     def get_destination(relative_path):
 
@@ -15,22 +20,17 @@ def synchronize(change):
             os.path.join(shared_dir, relative_path)
         )
 
-        print("\nDEBUG:")
-        print("Relative path:", repr(relative_path))
-        print("Shared directory:", shared_dir)
-        print("Destination:", destination)
-        print("Common path:", os.path.commonpath([shared_dir, destination]))
-
-        if os.path.commonpath([shared_dir, destination]) != shared_dir:
+        if os.path.commonpath(
+            [shared_dir, destination]
+        ) != shared_dir:
             raise ValueError("Invalid destination path")
 
         return destination
 
     # Copy new files
-    for path in changes["new"]:
+    for path in change["new"]:
 
         relative_path = new_data[path]["path"]
-
         destination = get_destination(relative_path)
 
         os.makedirs(os.path.dirname(destination), exist_ok=True)
@@ -38,12 +38,10 @@ def synchronize(change):
         shutil.copy2(path, destination)
 
         print("New file copied:", relative_path)
-
-    # Update modified files
-    for path in changes["modified"]:
+        
+    for path in change["modified"]:
 
         relative_path = new_data[path]["path"]
-
         destination = get_destination(relative_path)
 
         os.makedirs(os.path.dirname(destination), exist_ok=True)
@@ -52,11 +50,9 @@ def synchronize(change):
 
         print("File updated:", relative_path)
 
-    # Move deleted files to trash
-    for path in changes["deleted"]:
+    for path in change["deleted"]:
 
         relative_path = old_data[path]["path"]
-
         destination = get_destination(relative_path)
 
         if os.path.isfile(destination):
@@ -71,7 +67,6 @@ def synchronize(change):
 
             print("File moved to trash:", relative_path)
 
-    # Update metadata only after successful operations
     with open("shadata.json", "w") as file:
         json.dump(new_data, file, indent=4)
 
